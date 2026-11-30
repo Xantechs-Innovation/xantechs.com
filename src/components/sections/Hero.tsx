@@ -7,9 +7,12 @@ import { allApps, sizedImg } from "@/lib/apps";
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
-      <CircuitBackground variant="light" />
+      <CircuitBackground variant="light" className="opacity-60" />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/10 rounded-full blur-[140px]" />
+      {/* Soft background-coloured wash so the animated circuit lines never run
+          through the headline or paragraph copy. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[75%] bg-[radial-gradient(ellipse_58%_52%_at_50%_46%,hsl(var(--background))_0%,hsl(var(--background))_48%,transparent_78%)]" />
 
       <div className="container mx-auto px-4 pt-32 pb-20 relative z-10">
         <div className="max-w-5xl mx-auto text-center space-y-10 animate-fade-in">
@@ -19,9 +22,9 @@ const Hero = () => {
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.02] tracking-tight">
-            <span className="text-foreground">Building tools that</span>
+            <span className="text-foreground">Offline Android apps</span>
             <br />
-            <span className="text-gradient">work anywhere.</span>
+            <span className="text-gradient">built to work anywhere.</span>
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
