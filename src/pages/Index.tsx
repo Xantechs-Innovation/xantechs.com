@@ -9,8 +9,11 @@ import TechStack from "@/components/sections/TechStack";
 import Contact from "@/components/sections/Contact";
 import ChatBot from "@/components/chat/ChatBot";
 import Interactive3DCard from "@/components/ui/Interactive3DCard";
+import { HOME_SEO, useSEO } from "@/lib/seo";
 
 const Index = () => {
+  useSEO(HOME_SEO);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />

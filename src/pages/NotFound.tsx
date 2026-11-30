@@ -1,8 +1,10 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { NOT_FOUND_SEO, useSEO } from "@/lib/seo";
 
 const NotFound = () => {
   const location = useLocation();
+  useSEO(NOT_FOUND_SEO);
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);

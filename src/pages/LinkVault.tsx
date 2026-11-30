@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { LINKVAULT_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -80,6 +81,8 @@ const audiences = [
 ];
 
 const LinkVault = () => {
+  useSEO(LINKVAULT_SEO);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
