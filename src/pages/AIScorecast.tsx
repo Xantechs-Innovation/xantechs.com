@@ -217,7 +217,7 @@ const AIScorecast = () => {
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
               <p className="text-primary font-semibold tracking-wide uppercase text-sm">What's Inside</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground">A Complete Football Analytics Toolkit</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground">Football predictions, backed by a real model</h2>
               <p className="text-muted-foreground text-lg">Pre-match models, live data and performance tracking in one cohesive matchday experience.</p>
             </div>
 
@@ -263,7 +263,7 @@ const AIScorecast = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center space-y-6 p-10 rounded-3xl border border-border bg-card shadow-card">
               <Trophy className="w-12 h-12 mx-auto text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground">Experience Football Through Data</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground">Predictions you can check against the result</h2>
               <p className="text-muted-foreground text-lg">
                 Get daily AI football predictions, live scores, xG stats and a clear view of model performance with AI Scorecast.
               </p>
