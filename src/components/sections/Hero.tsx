@@ -48,12 +48,12 @@ const Hero = () => {
         </div>
 
         {/* App tile row — live Play Store icons + titles */}
-        <div className="flex flex-wrap justify-center gap-6 mt-20 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-16 max-w-6xl mx-auto">
           {allApps.map((app, i) => (
             <Link
               key={app.key}
               to={app.page}
-              className="w-full sm:flex-1 sm:min-w-[320px] sm:max-w-[400px] group relative rounded-2xl border border-border bg-card/70 backdrop-blur-md p-6 shadow-card hover:border-primary/40 hover:-translate-y-1 transition-all duration-500 animate-float"
+              className="group relative rounded-2xl border border-border bg-card/70 backdrop-blur-md p-5 shadow-card hover:border-primary/40 hover:-translate-y-1 transition-all duration-500 animate-float"
               style={{ animationDelay: `${i * 0.2}s` }}
             >
               <div className="flex items-center gap-4 mb-3">
