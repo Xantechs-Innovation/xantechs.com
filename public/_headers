@@ -1,0 +1,13 @@
+# Cloudflare Workers static assets cache policy.
+# The HTML shell must never be cached: if a browser holds an old index.html it
+# will request hashed bundles that no longer exist, and the SPA fallback answers
+# those with HTML instead of JS, producing a blank page.
+/index.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+# Vite emits content-hashed filenames, so these are safe to cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
