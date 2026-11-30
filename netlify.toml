@@ -1,3 +1,11 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Legacy Netlify config kept for reference. Cloudflare Workers handles SPA
+# routing via not_found_handling in wrangler.jsonc, so public/_redirects was
+# removed (Cloudflare mis-handled its 200 rewrites and 307'd every route).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
