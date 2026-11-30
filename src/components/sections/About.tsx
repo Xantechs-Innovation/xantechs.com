@@ -18,7 +18,7 @@ const skills = [
 
 const About = () => {
   return (
-    <section id="about" className="relative py-32 bg-background overflow-hidden">
+    <section id="about" className="relative py-20 md:py-28 bg-background overflow-hidden">
       <CircuitBackground variant="light" className="opacity-30" />
 
       <div className="container mx-auto px-4 relative z-10">

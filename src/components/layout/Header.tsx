@@ -80,8 +80,13 @@ const Header = () => {
                 variant="gradient"
                 className="rounded-[22%] shadow-soft group-hover:shadow-glow transition-shadow duration-300"
               />
-              <span className="font-bold text-xl text-foreground tracking-tight hidden sm:block">
-                {currentApp ? currentApp.shortName : "XANTECHS"}
+              <span className="hidden sm:flex flex-col justify-center leading-none">
+                <span className="font-bold text-lg lg:text-xl text-foreground tracking-tight">
+                  XANTECHS
+                </span>
+                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  Innovation
+                </span>
               </span>
             </Link>
 

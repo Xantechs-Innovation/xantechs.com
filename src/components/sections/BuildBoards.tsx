@@ -312,7 +312,7 @@ const BuildBoards = () => {
     <section
       ref={sectionRef}
       id="build"
-      className="relative py-32 bg-background overflow-hidden"
+      className="relative py-20 md:py-28 bg-background overflow-hidden"
     >
       <CircuitBackground variant="light" className="opacity-25" />
 

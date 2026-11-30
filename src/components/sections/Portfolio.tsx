@@ -49,7 +49,7 @@ const Portfolio = () => {
   ];
 
   return (
-    <section id="portfolio" className="relative py-24 overflow-hidden" style={{ background: "var(--gradient-tech)" }}>
+    <section id="portfolio" className="relative py-20 md:py-28 overflow-hidden" style={{ background: "var(--gradient-tech)" }}>
       {/* Circuit pattern overlay */}
       <div 
         className="absolute inset-0 opacity-20"

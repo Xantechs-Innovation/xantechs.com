@@ -41,7 +41,7 @@ ${message}`;
   };
 
   return (
-    <section id="contact" className="relative py-24 bg-secondary/30 overflow-hidden">
+    <section id="contact" className="relative py-20 md:py-28 bg-secondary/30 overflow-hidden">
       <div className="absolute inset-0 circuit-pattern" />
       <AnimatedBeams className="opacity-40" />
       

@@ -414,3 +414,28 @@
     animation: glow-pulse 3s ease-in-out infinite;
   }
 }
+
+/* ---- Polish: consistent rhythm and typographic balance ---- */
+
+@layer base {
+  /* Anchor links in the header must not hide section headings. */
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Balance multi-line headings so they never leave a single orphaned word. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Body copy reads better with a wider measure and looser leading. */
+  p {
+    text-wrap: pretty;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}

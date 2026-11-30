@@ -110,7 +110,7 @@ const Storyboard = () => {
   }, [isVisible, steps.length]);
 
   return (
-    <section ref={sectionRef} id="process" className="relative py-24 bg-background overflow-hidden">
+    <section ref={sectionRef} id="process" className="relative py-20 md:py-28 bg-background overflow-hidden">
       <CircuitBackground variant="light" className="opacity-20" />
       
       <div className="container mx-auto px-4 relative z-10">

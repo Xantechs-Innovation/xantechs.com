@@ -36,7 +36,7 @@ const Solutions = () => {
   return (
     <section
       id="craft"
-      className="relative py-32 bg-secondary/30 overflow-hidden"
+      className="relative py-20 md:py-28 bg-secondary/30 overflow-hidden"
     >
       <div className="absolute inset-0 circuit-pattern" />
       <AnimatedBeams className="opacity-40" />

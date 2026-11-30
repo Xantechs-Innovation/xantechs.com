@@ -26,7 +26,7 @@ const groups = [
 
 const TechStack = () => {
   return (
-    <section id="stack" className="relative py-32 bg-background overflow-hidden">
+    <section id="stack" className="relative py-20 md:py-28 bg-background overflow-hidden">
       <CircuitBackground variant="light" className="opacity-25" />
 
       <div className="container mx-auto px-4 relative z-10">
