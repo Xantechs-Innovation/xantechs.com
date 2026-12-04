@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AppContext from "@/components/sections/AppContext";
 import { XANSCAN_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +27,7 @@ import { xanscan, sizedImg } from "@/lib/apps";
 
 const PLAY_URL = xanscan.url || "https://play.google.com/store/apps/details?id=com.xantechs.qr_ocr";
 const APP_ICON = sizedImg(xanscan.icon, 240);
-const SCREENSHOTS = xanscan.screenshots.slice(0, 4).map((s) => sizedImg(s, 526, 296));
+const SCREENSHOTS = xanscan.screenshots.map((s) => sizedImg(s, 526, 296));
 
 const storyboard = [
   { step: "01", icon: ScanLine, title: "Point and scan instantly", text: "Open XanScan, aim at any QR code or barcode, and get the result in a split second — even in low light, fully offline." },
@@ -106,7 +107,7 @@ const QRScanner = () => {
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="text-gradient">XanScan</span>
-                <span className="text-foreground"> — QR, OCR &amp; PDF</span>
+                <span className="text-foreground"> — QR code scanner, OCR &amp; PDF</span>
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -313,6 +314,8 @@ const QRScanner = () => {
             </div>
           </div>
         </section>
+
+        <AppContext seo={XANSCAN_SEO} context="A QR, barcode, OCR and PDF toolkit in one app - scan, extract text from images, sign and convert documents, with every file processed on the phone." />
       </main>
       <Footer />
     </div>

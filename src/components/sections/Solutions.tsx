@@ -27,7 +27,7 @@ const disciplines = [
     icon: Boxes,
     title: "Launch & delivery",
     description:
-      "I don't stop at the build. Store listings, web deploys, marketing pages and post-launch iteration.",
+      "We don't stop at the build. Store listings, web deploys, marketing pages and post-launch iteration.",
     items: ["Play Store · Web deploy", "Marketing sites", "Privacy-first analytics"],
   },
 ];
@@ -48,11 +48,11 @@ const Solutions = () => {
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05] tracking-tight">
             Four disciplines.<br />
-            <span className="text-gradient">One person.</span>
+            <span className="text-gradient">One studio.</span>
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            I handle every part of a product myself. Design, engineering, data and
-            go-to-market all come from one person — which is why everything I ship looks
+            We handle every part of a product in-house. Design, engineering, data and
+            go-to-market all sit under one roof — which is why everything we ship looks
             and feels like it belongs together.
           </p>
         </div>

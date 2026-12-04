@@ -38,7 +38,7 @@ const TechStack = () => {
             Tools of the <span className="text-gradient">trade</span>.
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            The languages and technologies I reach for across web, mobile, desktop and data.
+            The languages and technologies we build with across web, mobile, desktop and data.
           </p>
         </div>
 

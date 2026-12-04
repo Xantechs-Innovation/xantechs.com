@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AppContext from "@/components/sections/AppContext";
 import { SCORECAST_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +21,7 @@ import { decodeHtml, hasRating, scorecast, sizedImg } from "@/lib/apps";
 
 const PLAY_URL = scorecast.url || "https://play.google.com/store/apps/details?id=com.xantechs.predictions";
 const APP_ICON = scorecast.icon ? sizedImg(scorecast.icon, 240) : "";
-const SCREENSHOTS = (scorecast.screenshots ?? []).slice(0, 4).map((src) => sizedImg(src, 526));
+const SCREENSHOTS = Array.from(new Set(scorecast.screenshots ?? [])).map((src) => sizedImg(src, 526));
 
 const metrics = [
   { value: "100+", label: "Competitions" },
@@ -123,12 +124,19 @@ const AIScorecast = () => {
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="text-gradient">AI Scorecast</span>
-                <span className="text-foreground"> — Football Predictions &amp; Live Analytics</span>
+                <span className="text-foreground"> — Football Predictions, Soccer Tips &amp; Live Scores</span>
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                 {decodeHtml(scorecast.summary) ||
                   "AI-powered football predictions, live scores, xG statistics and data-driven match insights in one fast, visual app."}
+              </p>
+
+              <p className="text-sm text-muted-foreground">
+                Listed on Google Play as{" "}
+                <span className="font-semibold text-foreground">
+                  {scorecast.title || "Football Predictions Scorecast"}
+                </span>
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -277,6 +285,8 @@ const AIScorecast = () => {
             </div>
           </div>
         </section>
+
+        <AppContext seo={SCORECAST_SEO} context="Football predictions and live match analytics - daily AI picks, xG breakdowns, fixtures, results and model tracking across 100+ competitions." />
       </main>
       <Footer />
     </div>

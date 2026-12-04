@@ -17,11 +17,8 @@ const Header = () => {
 
   const mainLinks = [
     { href: "#about", label: "About" },
-    { href: "#build", label: "Build" },
+    { href: "#apps", label: "Work" },
     { href: "#process", label: "Process" },
-    { href: "#craft", label: "Craft" },
-    { href: "#stack", label: "Stack" },
-    { href: "#contact", label: "Contact" },
   ];
 
   const appLinks = [
@@ -80,12 +77,12 @@ const Header = () => {
                 variant="gradient"
                 className="rounded-[22%] shadow-soft group-hover:shadow-glow transition-shadow duration-300"
               />
-              <span className="hidden sm:flex flex-col justify-center leading-none">
-                <span className="font-bold text-lg lg:text-xl text-foreground tracking-tight">
+              <span className="flex flex-col justify-center leading-none">
+                <span className="font-bold text-base sm:text-lg lg:text-xl text-foreground tracking-tight">
                   XANTECHS
                 </span>
-                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  Innovation
+                <span className="mt-1 text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.2em] text-foreground">
+                  INNOVATION
                 </span>
               </span>
             </Link>
@@ -134,21 +131,11 @@ const Header = () => {
                   </a>
                 </>
               ) : (
-                <>
-                  <a href="#build">
-                    <Button
-                      variant="ghost"
-                      className="rounded-full text-sm font-medium hover:bg-accent text-muted-foreground hover:text-foreground transition-all"
-                    >
-                      View work
-                    </Button>
-                  </a>
-                  <a href="#contact">
-                    <Button className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_rgba(59,130,246,0.2)] hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-all border border-primary/50 px-6">
-                      Say hello
-                    </Button>
-                  </a>
-                </>
+                <a href="#contact">
+                  <Button className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_rgba(59,130,246,0.2)] hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-all border border-primary/50 px-6">
+                    Say hello
+                  </Button>
+                </a>
               )}
             </div>
 
@@ -210,21 +197,11 @@ const Header = () => {
                     </a>
                   </>
                 ) : (
-                  <>
-                    <a href="#build" onClick={() => setIsOpen(false)}>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-center rounded-xl bg-accent/50 hover:bg-accent text-foreground"
-                      >
-                        View work
-                      </Button>
-                    </a>
-                    <a href="#contact" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_rgba(59,130,246,0.2)] border border-primary/50">
-                        Say hello
-                      </Button>
-                    </a>
-                  </>
+                  <a href="#contact" onClick={() => setIsOpen(false)}>
+                    <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_20px_rgba(59,130,246,0.2)] border border-primary/50">
+                      Say hello
+                    </Button>
+                  </a>
                 )}
               </div>
             </div>

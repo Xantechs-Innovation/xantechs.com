@@ -1,14 +1,33 @@
-import { Link } from "react-router-dom";
-import { Mail, MapPin } from "lucide-react";
+import { useLocation, Link } from "react-router-dom";
+import { ArrowUp, ArrowUpRight, ExternalLink, Mail, MapPin } from "lucide-react";
 import { allApps, sizedImg } from "@/lib/apps";
 import { LogoMark } from "@/components/ui/Logo";
+import { socials } from "@/data/profile";
+
+const studioLinks = [
+  { label: "About", href: "#about" },
+  { label: "What we build", href: "#build" },
+  { label: "Process", href: "#process" },
+  { label: "Craft", href: "#craft" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contact", href: "#contact" },
+];
 
 const Footer = () => {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
+  /** Section anchors only exist on the homepage; elsewhere send people back to it. */
+  const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+
   return (
-    <footer className="relative overflow-hidden border-t border-white/10" style={{ background: "var(--gradient-tech)" }}>
-      {/* Subtle Background Pattern */}
+    <footer
+      className="relative overflow-hidden border-t border-white/10"
+      style={{ background: "var(--gradient-tech)" }}
+    >
+      {/* Grid pattern */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage: `
             linear-gradient(hsl(217 91% 60%) 1px, transparent 1px),
@@ -17,111 +36,181 @@ const Footer = () => {
           backgroundSize: "40px 40px",
         }}
       />
-      
-      {/* Gradient glow effects */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
-          
-          {/* Brand - Span 5 cols on large screens */}
-          <div className="space-y-6 md:col-span-12 lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <LogoMark
-                size={48}
-                variant="gradient"
-                className="rounded-[22%] shadow-glow"
-              />
-              <span className="font-bold text-2xl text-white tracking-tight">XANTECHS</span>
-            </div>
-            <p className="text-white/60 text-base leading-relaxed max-w-sm">
-              An independent builder creating thoughtful mobile and web software.
-              Private offline tools, connected analytics, and products built to last.
+      <div className="container mx-auto px-4 relative z-10">
+        {/* Closing call to action */}
+        <div className="flex flex-col gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:justify-between md:py-16">
+          <div className="max-w-xl space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Work with us
+            </p>
+            <h2 className="text-3xl font-bold leading-tight text-white md:text-4xl">
+              Have a product in mind?{" "}
+              <span className="text-gradient">Let&apos;s build it.</span>
+            </h2>
+            <p className="max-w-md text-white/55">
+              Mobile, web and desktop software — designed, engineered and shipped by
+              one studio.
             </p>
           </div>
 
-          {/* Products - Span 3 cols */}
-          <div className="space-y-6 md:col-span-6 lg:col-span-4 lg:pl-8">
-            <h4 className="font-semibold text-sm text-white uppercase tracking-widest flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="mailto:Xantechs00@gmail.com?subject=Project%20enquiry"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5"
+            >
+              Start a conversation
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={sectionHref("#apps")}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white"
+            >
+              See our work
+            </a>
+          </div>
+        </div>
+
+        {/* Columns */}
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand */}
+          <div className="space-y-5 lg:col-span-4">
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <LogoMark size={44} variant="gradient" className="rounded-[22%] shadow-glow" />
+              <span className="flex flex-col leading-none">
+                <span className="text-xl font-bold tracking-tight text-white">XANTECHS</span>
+                <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.32em] text-white">
+                  INNOVATION
+                </span>
+              </span>
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-white/55">
+              A product studio building offline-first apps, web platforms and data
+              products — for ourselves and for clients.
+            </p>
+
+            <div className="flex items-center gap-2 pt-1">
+              {socials
+                .filter((social) => social.label !== "Email")
+                .map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target={social.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/60 transition-colors hover:border-primary/50 hover:bg-primary/15 hover:text-white"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+            </div>
+          </div>
+
+          {/* Products */}
+          <div className="space-y-5 lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
               Products
-            </h4>
-            <ul className="space-y-4">
+            </h3>
+            <ul className="space-y-3">
               {allApps.map((app) => (
-                <li key={app.key}>
+                <li key={app.key} className="flex items-center gap-2">
                   <Link
                     to={app.page}
-                    className="group flex items-center justify-between text-white/60 hover:text-white transition-all duration-300"
+                    className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg text-sm font-medium text-white/60 transition-colors hover:text-white"
                   >
-                    <div className="flex items-center gap-3">
-                      {app.icon && (
-                        <div className="p-1.5 rounded-lg bg-white/5 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
-                          <img
-                            src={sizedImg(app.icon, 40)}
-                            alt=""
-                            loading="lazy"
-                            className="w-5 h-5 rounded"
-                          />
-                        </div>
-                      )}
-                      <span className="font-medium">{app.shortName}</span>
-                    </div>
-                    
-                    {/* Optional: Add a small link to Play Store if they want to go directly */}
+                    {app.icon && (
+                      <img
+                        src={sizedImg(app.icon, 40)}
+                        alt=""
+                        loading="lazy"
+                        className="h-5 w-5 flex-shrink-0 rounded"
+                      />
+                    )}
+                    <span className="truncate">{app.shortName}</span>
+                  </Link>
+                  {app.url && (
                     <a
                       href={app.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs px-2 py-1 rounded bg-white/5 hover:bg-primary/80 hover:text-white text-white/40 transition-colors"
-                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`${app.shortName} on Google Play`}
+                      className="text-white/25 transition-colors hover:text-primary"
                     >
-                      Get
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </a>
-                  </Link>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Connect - Span 4 cols */}
-          <div className="space-y-6 md:col-span-6 lg:col-span-3">
-            <h4 className="font-semibold text-sm text-white uppercase tracking-widest">Connect</h4>
-            <div className="space-y-4">
-              <a href="mailto:Xantechs00@gmail.com" className="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 hover:border-primary/30 group transition-all duration-300">
-                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                  <Mail className="w-4 h-4 text-white/70 group-hover:text-primary" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm font-medium text-white/80 group-hover:text-white transition-colors">Email Us</span>
-                  <span className="text-xs text-white/50 group-hover:text-white/70 transition-colors">Xantechs00@gmail.com</span>
-                </div>
-              </a>
-              
-              <div className="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
-                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center">
-                  <MapPin className="w-4 h-4 text-white/70" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm font-medium text-white/80">Location</span>
-                  <span className="text-xs text-white/50">Remote · Worldwide</span>
-                </div>
-              </div>
-            </div>
+          {/* Studio */}
+          <div className="space-y-5 lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+              Studio
+            </h3>
+            <ul className="space-y-3">
+              {studioLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={sectionHref(link.href)}
+                    className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="space-y-5 lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+              Contact
+            </h3>
+            <ul className="space-y-4 text-sm">
+              <li>
+                <a
+                  href="mailto:Xantechs00@gmail.com"
+                  className="group flex items-start gap-3 text-white/60 transition-colors hover:text-white"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+                  <span className="break-all">Xantechs00@gmail.com</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-white/60">
+                <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+                <span>Remote · Worldwide</span>
+              </li>
+              <li className="text-xs text-white/35">Replies within 24 hours</li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/40 text-sm font-medium">
-            © {new Date().getFullYear()} XANTECHS Innovations. All rights reserved.
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 md:flex-row">
+          <p className="text-xs font-medium text-white/40">
+            © {new Date().getFullYear()} XANTECHS INNOVATION. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            <a href="#" className="text-white/40 hover:text-white transition-colors text-sm font-medium">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-white/40 hover:text-white transition-colors text-sm font-medium">
-              Terms of Service
-            </a>
+          <div className="flex items-center gap-6 pr-14 sm:pr-20">
+            <p className="hidden text-xs text-white/30 sm:block">
+              Offline-first software, built end to end.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/50 transition-colors hover:text-white"
+            >
+              Back to top
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
       </div>

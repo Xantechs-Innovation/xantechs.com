@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AppContext from "@/components/sections/AppContext";
 import { LINKVAULT_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +28,7 @@ import { linkvault, sizedImg } from "@/lib/apps";
 
 const PLAY_URL = linkvault.url || "https://play.google.com/store/apps/details?id=com.xantechs.linkvault.app";
 const APP_ICON = sizedImg(linkvault.icon, 240);
-const SCREENSHOTS = linkvault.screenshots.slice(0, 4).map((s) => sizedImg(s, 526, 296));
+const SCREENSHOTS = linkvault.screenshots.map((s) => sizedImg(s, 526, 296));
 
 const storyboard = [
   { step: "01", icon: Link2, title: "Save any link instantly", text: "Paste, share or type — LinkVault grabs the title, preview and description automatically and turns it into a visual card." },
@@ -314,6 +315,8 @@ const LinkVault = () => {
             </div>
           </div>
         </section>
+
+        <AppContext seo={LINKVAULT_SEO} context="A private link manager for saving, bulk-importing and organising URLs offline, with QR-based transfer between devices and no cloud account." />
       </main>
       <Footer />
     </div>

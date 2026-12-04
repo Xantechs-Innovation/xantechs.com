@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AppContext from "@/components/sections/AppContext";
 import { POS_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -159,6 +160,7 @@ const XantechsPOS = () => {
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="text-gradient">{pos.shortName}</span>
+                <span className="text-foreground"> — offline point of sale</span>
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -372,6 +374,8 @@ const XantechsPOS = () => {
             </div>
           </div>
         </section>
+
+        <AppContext seo={POS_SEO} context="An offline point-of-sale for small shops - barcode billing, stock tracking, staff roles and the Khata credit ledger, all running on the device without an internet connection." />
       </main>
       <Footer />
     </div>

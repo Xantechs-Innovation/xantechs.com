@@ -27,7 +27,7 @@
     "reviews": 4,
     "installs": "1,000+",
     "url": "https://play.google.com/store/apps/details?id=com.xantechs.pos_store&hl=en&gl=us",
-    "fetchedAt": "2026-11-29T21:34:09.812Z"
+    "fetchedAt": "2026-12-04T10:39:02.661Z"
   },
   "xanscan": {
     "key": "xanscan",
@@ -56,7 +56,7 @@
     "reviews": null,
     "installs": "100+",
     "url": "https://play.google.com/store/apps/details?id=com.xantechs.qr_ocr&hl=en&gl=us",
-    "fetchedAt": "2026-11-29T21:34:11.514Z"
+    "fetchedAt": "2026-12-04T10:39:04.199Z"
   },
   "linkvault": {
     "key": "linkvault",
@@ -82,17 +82,17 @@
     "reviews": null,
     "installs": "100+",
     "url": "https://play.google.com/store/apps/details?id=com.xantechs.linkvault.app&hl=en&gl=us",
-    "fetchedAt": "2026-11-29T21:34:11.995Z"
+    "fetchedAt": "2026-12-04T10:39:04.537Z"
   },
   "scorecast": {
     "key": "scorecast",
     "appId": "com.xantechs.predictions",
-    "title": "AI Scorecast Football Predicts",
-    "summary": "Get AI-powered football match predictions, score forecasts, and analytics.",
-    "description": "Get accurate AI-powered football match predictions, deep score forecasts, and comprehensive match analytics. Stay ahead of the game with advanced data insights, upcoming fixture breakdowns, and professional statistical analysis designed for football enthusiasts",
+    "title": "Football Predictions Scorecast",
+    "summary": "AI football predictions, soccer tips, live scores, bet predictions, fixtures.",
+    "description": "🏆 Football Predictions Scorecast – AI Football Predictions, Soccer Tips & Live Scores\n\n⚽ Daily Football Predictions, Soccer Predictions & Match Stats Powered by AI\n\nAI Scorecast gives football and soccer fans daily AI football predictions, bet predictions, soccer tips, live football scores, fixtures, results, and deep match stats in one fast app.\n\nOur statistical AI models analyze team form, head-to-head (H2H) history, expected goals (xG), and market odds to deliver today’s football predictions and live match insights across 100+ leagues worldwide.\n\nFollow the Premier League, UEFA Champions League, Europa League, La Liga, Serie A, Bundesliga, Ligue 1, FIFA World Cup, AFCON, Copa America, and daily fixtures in one place.\n\n🔍 Key Features\n\n🤖 AI Football Predictions & Daily Soccer Tips\n• Daily football predictions and soccer tips ranked from highest AI confidence to value picks\n• Clear win probabilities for 1X2 (Home / Draw / Away), Double Chance (1X / X2), Over/Under 1.5 & 2.5 Goals, and Both Teams to Score (BTTS)\n• Today’s Top Pick of the Day plus Major, Hot, and Value filters\n• AI model verdicts comparing predicted probability with market odds\n• Simple match previews explaining why the AI model favors each pick\n\n⏱ Live Football Scores, Fixtures & Match Timeline\n• Real-time live soccer scores, fixtures, and full-time results\n• Instant goal alerts, yellow cards, red cards, and live match timelines\n• Live match stats including possession, shots, momentum, and expected goals (xG)\n• Live in-play insights updated as match events unfold\n\n📊 Head-to-Head (H2H) & Team Form Stats\n• Visual win, draw, and loss probability rings for every fixture\n• Full H2H head-to-head comparison from past meetings\n• Last 5 match form streaks for both home and away teams\n\n📈 Verified Pick Tracker & Accuracy Stats\n• Track today’s and all-time football prediction win rates in one place\n• View verified wins, losses, streaks, and historical model accuracy over time\n\n🌍 100+ Football Leagues, Cups & Custom Alerts\n• Top competitions prioritized automatically: World Cup, Champions League, Premier League, La Liga, Serie A, Bundesliga, Ligue 1, AFCON & more\n• Customize your feed by selecting your favorite leagues and nations\n• Instant push notifications for high-confidence football predictions and live goals\n\n🎨 Dark & Light Mode Built for Matchday\n• Switch between Dark Mode, Light Mode, and System theme anytime\n• 14 accent color palettes and Decimal, Fractional, or American odds formats\n• Clean, fast layout built for both Android phones and tablets\n\n⭐ Why Download Football Predictions Scorecast?\n• Accurate AI football predictions and soccer predictions before kickoff and live\n• Fast live scores, fixtures, results, and goal notifications\n• Complete H2H stats, xG data, BTTS, and Over/Under goal insights\n• Verified accuracy tracking with zero clutter\n\n📌 Important Information\n\nFootball Predictions Scorecast provides AI football predictions, soccer tips, live scores, and match statistics based on statistical models and historical data. Probabilities and xG indicators are estimates and do not guarantee match outcomes.\n\nAI Scorecast does not offer real-money gambling, accept wagers, or provide cash payouts. All tracking and analysis features are for informational and entertainment purposes only.\n\nDownload Football Predictions Scorecast today for daily AI football predictions, soccer tips, live scores, and match stats!",
     "developer": "Xantechs Innovation",
     "icon": "https://play-lh.googleusercontent.com/M934aKf8qhRongsVlttPo6qDEfZ-iSChkW1XVQN77GhlPLNmZCoAYC-_ZcyBpvfBDtrb-PX4hPrumDyMxN5U4w",
-    "headerImage": "https://play-lh.googleusercontent.com/pcsb/AEecphanwTZnDMYJAWTgPYd-h1QR0fz0prXPg-jYDpRv9Leztj2BfvHQX3EoxRytMXSrcEXNDDJj_1QP4gbocRUKGDwcLG9q1T8",
+    "headerImage": "https://play-lh.googleusercontent.com/pcsb/AEecphb8UheATEFMS_fWmHmbZ8JyWoKXyeDYiwFfan7_-Uu6SUpRSzNgH1g05g0UAu6qB9DwhKIeksoruBnbQq056YpfDxgZCu1_",
     "screenshots": [
       "https://play-lh.googleusercontent.com/pcsb/AEecphZ8xhFjg4mOziPsFgufil-B8lOZOXddbwTOWNR8oxwD_4l02N_oH6f6ENIFlqZavUSO1gfIkSrYGAoyWpRsFRSRnudTZw",
       "https://play-lh.googleusercontent.com/pcsb/AEecphYir1aoUvLtLa7yPTVGExAYhmK0OelkQpaNWArSLWQRwuW4IGb50ShR4hn-pzn63NVkCfIBFSFh8DLut_vGItB4KoUyTrs",
@@ -111,8 +111,8 @@
     "scoreText": null,
     "ratings": null,
     "reviews": null,
-    "installs": "10+",
+    "installs": "50+",
     "url": "https://play.google.com/store/apps/details?id=com.xantechs.predictions&hl=en&gl=us",
-    "fetchedAt": "2026-11-29T21:34:13.488Z"
+    "fetchedAt": "2026-12-04T10:39:04.839Z"
   }
 }

@@ -2,7 +2,10 @@ import { useEffect } from "react";
 
 export const SITE_URL = "https://xantechs.com";
 export const SITE_NAME = "XANTECHS";
-export const SITE_OG_IMAGE = `${SITE_URL}/xantechs_logo.png`;
+/** 1200×630 share card rendered from the brand mark. */
+export const SITE_OG_IMAGE = `${SITE_URL}/og-image.png`;
+/** Square brand mark for schema.org `logo` and apple-touch-icon. */
+export const SITE_LOGO = `${SITE_URL}/logo-512.png`;
 
 type JsonLd = Record<string, unknown>;
 
@@ -59,7 +62,12 @@ export const applySEO = (page: PageSEO) => {
   document.title = page.title;
   setMeta("description", page.description);
   setMeta("robots", page.noindex ? "noindex, follow" : "index, follow");
-  setMeta("keywords", page.keywords.join(", "));
+  if (page.keywords.length) {
+    setMeta("keywords", page.keywords.join(", "));
+  } else {
+    // Nothing worth ranking: leave no keyword tag behind.
+    document.head.querySelector('meta[name="keywords"]')?.remove();
+  }
 
   setMeta("og:title", page.title, true);
   setMeta("og:description", page.description, true);
@@ -67,14 +75,23 @@ export const applySEO = (page: PageSEO) => {
   setMeta("og:type", "website", true);
   setMeta("og:site_name", SITE_NAME, true);
   setMeta("og:image", SITE_OG_IMAGE, true);
+  setMeta("og:image:width", "1200", true);
+  setMeta("og:image:height", "630", true);
+  setMeta("og:image:alt", "XANTECHS INNOVATION logo", true);
   setMeta("og:locale", "en_US", true);
 
   setMeta("twitter:card", "summary_large_image");
   setMeta("twitter:title", page.title);
   setMeta("twitter:description", page.description);
   setMeta("twitter:image", SITE_OG_IMAGE);
+  setMeta("twitter:image:alt", "XANTECHS INNOVATION logo");
 
-  setCanonical(url);
+  if (page.noindex) {
+    // A noindex page should not advertise a canonical of its own.
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+  } else {
+    setCanonical(url);
+  }
   setJsonLd(page.jsonLd);
 };
 
@@ -87,12 +104,15 @@ export const useSEO = (page: PageSEO) => {
 
 const organization: JsonLd = {
   "@type": "Organization",
-  name: SITE_NAME,
+  name: "XANTECHS INNOVATION",
   url: `${SITE_URL}/`,
-  logo: SITE_OG_IMAGE,
+  logo: SITE_LOGO,
+  image: SITE_OG_IMAGE,
   description:
-    "Independent product studio building offline Android tools and football analytics apps.",
-  sameAs: ["https://play.google.com/store/apps/developer?id=XANTECHS"],
+    "Product studio building custom mobile, web and desktop software for companies, with four apps live on Google Play.",
+  sameAs: [
+    "https://play.google.com/store/apps/developer?id=Xantechs+Innovation",
+  ],
 };
 
 const softwareApp = (name: string, applicationCategory: string, description: string, playUrl: string): JsonLd => ({
@@ -108,16 +128,21 @@ const softwareApp = (name: string, applicationCategory: string, description: str
 export const HOME_SEO: PageSEO = {
   title: "XANTECHS — Offline POS, QR Scanner & Android Apps",
   description:
-    "Independent app studio building offline Android tools: XANTECHS POS for inventory and billing, XanScan QR and barcode scanner, LinkVault and AI Scorecast.",
+    "XANTECHS INNOVATION builds custom mobile, web and desktop software for companies — plus four apps live on Google Play, from POS to football analytics.",
   path: "/",
   keywords: [
     "XANTECHS",
-    "offline Android apps",
-    "POS system",
-    "QR code scanner app",
-    "inventory management app",
-    "link manager",
-    "football predictions app",
+    "custom software",
+    "product studio",
+    "app development",
+    "web development",
+    "desktop software",
+    "internal tools",
+    "data products",
+    "cross-platform",
+    "Android",
+    "offline",
+    "Google Play",
   ],
   jsonLd: [
     organization,
@@ -163,6 +188,8 @@ export const POS_SEO: PageSEO = {
     "offline billing app",
     "Android POS app",
     "stock management app",
+    "POS app that works without internet",
+    "offline POS for small business",
   ],
   jsonLd: softwareApp(
     "POS Offline: Barcode & Stock",
@@ -185,6 +212,9 @@ export const XANSCAN_SEO: PageSEO = {
     "text scanner app",
     "OCR app Android",
     "scan QR code",
+    "document scanner Android",
+    "scan QR code without ads",
+    "extract text from image offline",
   ],
   jsonLd: softwareApp(
     "XanScan",
@@ -207,6 +237,8 @@ export const LINKVAULT_SEO: PageSEO = {
     "link vault",
     "read later app",
     "Android bookmark app",
+    "save links from any app",
+    "private bookmark vault",
   ],
   jsonLd: softwareApp(
     "LinkVault",
@@ -217,17 +249,24 @@ export const LINKVAULT_SEO: PageSEO = {
 };
 
 export const SCORECAST_SEO: PageSEO = {
-  title: "AI Scorecast — Football Predictions & Match Stats",
+  title: "AI Scorecast — Football Predictions, Soccer Tips & Live Scores",
   description:
-    "AI-powered football score predictions with live match analytics, team statistics, confidence scores and result tracking for every fixture.",
+    "AI Scorecast (Football Predictions Scorecast on Google Play) gives daily AI football predictions, soccer tips, live scores, fixtures, xG and match statistics.",
   path: "/ai-scorecast",
   keywords: [
     "football predictions",
     "AI football predictions",
+    "football predictions scorecast",
+    "soccer tips app",
+    "live football scores app",
     "score predictions app",
     "live football scores",
     "football analytics app",
     "match prediction app",
+    "football prediction app",
+    "correct score predictions",
+    "football prediction model",
+    "daily football predictions app",
   ],
   jsonLd: softwareApp(
     "AI Scorecast",
@@ -241,6 +280,6 @@ export const NOT_FOUND_SEO: PageSEO = {
   title: "Page not found — XANTECHS",
   description: "The page you were looking for does not exist on XANTECHS.",
   path: "/404",
-  keywords: ["XANTECHS"],
+  keywords: [],
   noindex: true,
 };

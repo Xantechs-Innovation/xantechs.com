@@ -11,7 +11,7 @@ const Storyboard = () => {
     {
       icon: MessageSquare,
       title: "Discovery & Consultation",
-      description: "I begin with an in-depth conversation to understand your vision, goals, and challenges. I listen carefully to capture every detail of your requirements.",
+      description: "We begin with an in-depth conversation to understand your vision, goals, and challenges — listening carefully to capture every detail of your requirements.",
       details: [
         "Initial project briefing and requirements gathering",
         "Understanding your target audience and market",
@@ -23,7 +23,7 @@ const Storyboard = () => {
     {
       icon: Search,
       title: "Research & Analysis",
-      description: "I dive deep into your industry, competitors, and user needs. This research phase ensures I build solutions that truly resonate with your audience.",
+      description: "We dive deep into your industry, competitors, and user needs. This research phase makes sure the solution truly resonates with your audience.",
       details: [
         "Competitive landscape analysis",
         "User persona development",
@@ -35,7 +35,7 @@ const Storyboard = () => {
     {
       icon: Lightbulb,
       title: "Strategy & Design",
-      description: "I craft intuitive wireframes and stunning visuals while designing scalable, future-proof system structures.",
+      description: "We craft intuitive wireframes and considered visuals, alongside scalable, future-proof system structures.",
       details: [
         "UI/UX wireframing and prototyping",
         "Visual design and branding alignment",
@@ -47,7 +47,7 @@ const Storyboard = () => {
     {
       icon: Code2,
       title: "Development & Build",
-      description: "I bring designs to life using cutting-edge technologies, following best practices for clean, maintainable code.",
+      description: "We bring designs to life with proven technologies and clean, maintainable code.",
       details: [
         "Agile sprint-based development",
         "Frontend and backend implementation",
@@ -71,7 +71,7 @@ const Storyboard = () => {
     {
       icon: Rocket,
       title: "Launch & Deploy",
-      description: "I handle the entire deployment process, ensuring a smooth launch with zero downtime and optimal performance from day one.",
+      description: "We handle the entire deployment process — a smooth launch, zero downtime and full performance from day one.",
       details: [
         "Production environment setup",
         "Domain and SSL configuration",
@@ -115,9 +115,9 @@ const Storyboard = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <p className="text-primary font-semibold tracking-wide uppercase text-sm">My Process</p>
+          <p className="text-primary font-semibold tracking-wide uppercase text-sm">Our Process</p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-            How I Bring Your <span className="text-gradient">Vision to Life</span>
+            How We Bring Your <span className="text-gradient">Vision to Life</span>
           </h2>
           <p className="text-muted-foreground text-lg">
             A proven methodology refined over years of delivering successful projects

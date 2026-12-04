@@ -319,14 +319,14 @@ const BuildBoards = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
           <p className="text-primary font-semibold tracking-widest uppercase text-xs">
-            What I Build
+            What We Build
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.05] tracking-tight">
-            One builder.<br />
+            One studio.<br />
             <span className="text-gradient">Every platform.</span>
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            From a marketing site to a Play Store app — I design and ship across the
+            From a marketing site to a Play Store app — we design and ship across the
             web, desktop and mobile. Watch it come together.
           </p>
         </div>
