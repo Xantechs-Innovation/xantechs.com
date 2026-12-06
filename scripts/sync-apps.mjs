@@ -50,6 +50,18 @@ const fallback = ({ key, appId }) => ({
   fetchedAt: null,
 });
 
+/**
+ * True when two snapshots describe the same Play listing, ignoring the
+ * timestamp. Used to decide whether a sync actually changed anything.
+ */
+const sameListing = (a, b) => {
+  const canonical = (snapshot) => {
+    const { fetchedAt, ...rest } = snapshot;
+    return JSON.stringify(rest, Object.keys(rest).sort());
+  };
+  return canonical(a) === canonical(b);
+};
+
 const fetchOne = async ({ key, appId }) => {
   const data = await gplay.app({ appId, throttle: 5 });
   return {
@@ -81,11 +93,20 @@ const main = async () => {
   for (const app of apps) {
     process.stdout.write(`  ${app.appId.padEnd(30)} `);
     try {
-      result[app.key] = await fetchOne(app);
-      const title = result[app.key].title;
-      const score = result[app.key].scoreText ?? "—";
-      const installs = result[app.key].installs ?? "—";
-      console.log(`✓ ${title} · ${score}★ · ${installs}`);
+      const next = await fetchOne(app);
+      const prev = result[app.key];
+
+      // Keep the previous timestamp when the listing itself has not moved.
+      // Without this, fetchedAt changes on every run and the scheduled sync
+      // would commit noise (and trigger a rebuild) even when nothing changed.
+      if (prev && sameListing(prev, next)) next.fetchedAt = prev.fetchedAt;
+
+      result[app.key] = next;
+      const title = next.title;
+      const score = next.scoreText ?? "—";
+      const installs = next.installs ?? "—";
+      const changed = !prev || !sameListing(prev, next);
+      console.log(`✓ ${title} · ${score}★ · ${installs}${changed ? " (changed)" : ""}`);
     } catch (err) {
       if (!result[app.key]) result[app.key] = fallback(app);
       console.log(`✗ ${err.message} (kept previous data)`);

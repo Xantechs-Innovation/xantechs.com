@@ -3,7 +3,7 @@ import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { allApps, scorecast } from "@/lib/apps";
+import { allApps, linkvault, pos, scorecast, xanscan } from "@/lib/apps";
 
 interface Message {
   id: string;
@@ -23,13 +23,13 @@ const botResponses: Record<string, string> = {
     `📱 **${allApps.length} Live Products on Google Play:**\n\n🛒 **XANTECHS POS** — Offline point-of-sale with barcode scanning, inventory tracking & stock alerts.\n\n📷 **XanScan** — QR scanner, OCR text extractor, PDF converter & branded QR generator.\n\n🔗 **LinkVault** — Save, organize & manage links privately. Bulk import, QR capture, JSON backup. Zero cloud.\n\n**AI Scorecast** — AI football predictions, live scores, xG stats, H2H analysis and a virtual pick ROI tracker.\n\nType /pos, /xanscan, /linkvault, or /scorecast for deep dives!`,
 
   pos:
-    "🛒 **XANTECHS POS — Offline POS & Inventory**\n\n• Full point-of-sale system with barcode scanner\n• Real-time stock alerts & inventory tracking\n• Receipt printing & billing\n• 100% offline — no internet required\n• Biometric auth & role permissions\n• Voice commands for hands-free use\n• Optional Google Drive backup\n• 100+ installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.pos_store)\n\nBuilt for: small shops, retail stores, supermarkets, wholesalers, kiosks.",
+    `🛒 **XANTECHS POS — Offline POS & Inventory**\n\n• Full point-of-sale system with barcode scanner\n• Real-time stock alerts & inventory tracking\n• Receipt printing & billing\n• 100% offline — no internet required\n• Biometric auth & role permissions\n• Voice commands for hands-free use\n• Optional Google Drive backup\n• ${pos.installs} installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.pos_store)\n\nBuilt for: small shops, retail stores, supermarkets, wholesalers, kiosks.`,
 
   xanscan:
-    "📷 **XanScan — QR Scanner & PDF Toolkit**\n\n• Instant QR & barcode scanning (works in low light)\n• AI-powered OCR — extract text from images & documents\n• PDF tools: convert, compress, merge, split\n• Custom branded QR code generator with logos\n• All processing happens on-device — nothing uploaded\n• History never leaves your phone\n• 10+ installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.qr_ocr)\n\nBuilt for: students, professionals, anyone who scans docs.",
+    `📷 **XanScan — QR Scanner & PDF Toolkit**\n\n• Instant QR & barcode scanning (works in low light)\n• AI-powered OCR — extract text from images & documents\n• PDF tools: convert, compress, merge, split\n• Custom branded QR code generator with logos\n• All processing happens on-device — nothing uploaded\n• History never leaves your phone\n• ${xanscan.installs} installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.qr_ocr)\n\nBuilt for: students, professionals, anyone who scans docs.`,
 
   linkvault:
-    "🔗 **LinkVault — Offline Link Manager**\n\n• Save, organize & search links instantly\n• Bulk import hundreds of URLs in seconds\n• Import links from Google Docs & Sheets automatically\n• QR code & OCR scanning to capture URLs\n• Custom folders, tags & private notes\n• JSON import/export for full data ownership\n• Set reminders for saved links\n• 100% offline, zero cloud, zero tracking\n• 10+ installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.linkvault.app)\n\nBuilt for: researchers, students, professionals, content collectors.",
+    `🔗 **LinkVault — Offline Link Manager**\n\n• Save, organize & search links instantly\n• Bulk import hundreds of URLs in seconds\n• Import links from Google Docs & Sheets automatically\n• QR code & OCR scanning to capture URLs\n• Custom folders, tags & private notes\n• JSON import/export for full data ownership\n• Set reminders for saved links\n• 100% offline, zero cloud, zero tracking\n• ${linkvault.installs} installs on Google Play\n\n🔗 [View on Play Store](https://play.google.com/store/apps/details?id=com.xantechs.linkvault.app)\n\nBuilt for: researchers, students, professionals, content collectors.`,
 
   scorecast:
     `**AI Scorecast — Football Predictions & Live Analytics**\n\n• Daily 1X2, Double Chance, Over/Under and BTTS probabilities\n• Model confidence, value indicators and clear reasoning\n• Live scores, timelines, momentum and expected goals (xG)\n• Team form and head-to-head analytics\n• Custom leagues and push alerts\n• Virtual 1-unit pick tracker with ROI charts\n\nPredictions are statistical estimates, not guarantees. The app does not accept real-money wagers.\n\n[View on Play Store](${scorecast.url})`,

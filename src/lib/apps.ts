@@ -124,6 +124,26 @@ export const byPage: Record<string, App> = {
   "/ai-scorecast": scorecast,
 };
 
+/**
+ * Play Store reports installs as bands ("1,000+", "100+"), not exact numbers.
+ * Parse the floor of a band so we can total them honestly.
+ */
+const installFloor = (installs: string | null): number => {
+  if (!installs) return 0;
+  const digits = installs.replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+};
+
+/**
+ * Minimum installs across every live listing, rounded down to the nearest 100.
+ * Derived at build time from apps.json, so it moves with the Play Store bands
+ * instead of drifting like a hand-typed number.
+ */
+export const totalInstalls: number = (() => {
+  const sum = allApps.reduce((acc, app) => acc + installFloor(app.installs), 0);
+  return Math.floor(sum / 100) * 100;
+})();
+
 export const hasRating = (app: App): boolean =>
   typeof app.score === "number" && app.score > 0 && (app.ratings ?? 0) > 0;
 

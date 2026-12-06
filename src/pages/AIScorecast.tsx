@@ -1,6 +1,7 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AppContext from "@/components/sections/AppContext";
+import ProductHero from "@/components/sections/ProductHero";
 import { SCORECAST_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +15,6 @@ import {
   LineChart,
   Palette,
   ShieldCheck,
-  Star,
   Trophy,
 } from "lucide-react";
 import { decodeHtml, hasRating, scorecast, sizedImg } from "@/lib/apps";
@@ -97,67 +97,29 @@ const AIScorecast = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <section className="relative min-h-[80vh] flex items-center gradient-hero overflow-hidden">
-          <div className="absolute inset-0 opacity-40" aria-hidden="true">
-            <div className="absolute top-20 right-10 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-          </div>
-
-          <div className="container mx-auto px-4 pt-24 pb-16 relative z-10">
-            <div className="max-w-3xl mx-auto text-center space-y-8 animate-fade-in">
-              <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium">
-                <Star className="w-4 h-4 fill-primary text-primary" />
-                {scorecast.installs ? `${scorecast.installs} installs · Live on Google Play` : "Live on Google Play"}
-                {hasRating(scorecast) && (
-                  <>
-                    <span className="text-muted-foreground/60">·</span>
-                    <span className="font-mono">{scorecast.scoreText}★</span>
-                  </>
-                )}
-              </div>
-
-              {APP_ICON && (
-                <div className="flex justify-center">
-                  <img src={APP_ICON} alt="AI Scorecast app icon" width={88} height={88} className="w-22 h-22 rounded-3xl shadow-glow" />
-                </div>
-              )}
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="text-gradient">AI Scorecast</span>
-                <span className="text-foreground"> — Football Predictions, Soccer Tips &amp; Live Scores</span>
-              </h1>
-
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                {decodeHtml(scorecast.summary) ||
-                  "AI-powered football predictions, live scores, xG statistics and data-driven match insights in one fast, visual app."}
-              </p>
-
-              <p className="text-sm text-muted-foreground">
-                Listed on Google Play as{" "}
-                <span className="font-semibold text-foreground">
-                  {scorecast.title || "Football Predictions Scorecast"}
-                </span>
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="gradient-primary w-full sm:w-auto group">
-                    <Download className="mr-2 w-5 h-5" />
-                    Get it on Google Play
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </a>
-                <a href="#how-it-works">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto">See How It Works</Button>
-                </a>
-              </div>
-
-              <p className="text-xs text-muted-foreground/80">
-                Predictions are statistical estimates for informational purposes only. AI Scorecast does not accept wagers or guarantee match outcomes.
-              </p>
-            </div>
-          </div>
-        </section>
+        <ProductHero
+          name="AI Scorecast"
+          tagline="Football Predictions, Soccer Tips & Live Scores"
+          summary={
+            decodeHtml(scorecast.summary) ||
+            "AI-powered football predictions, live scores, xG statistics and data-driven match insights in one fast, visual app."
+          }
+          icon={APP_ICON || undefined}
+          iconAlt="AI Scorecast app icon"
+          installs={scorecast.installs}
+          rating={hasRating(scorecast) ? scorecast.scoreText : null}
+          playUrl={PLAY_URL}
+          accent="bg-orange-500/10"
+          note={
+            <>
+              Listed on Google Play as{" "}
+              <span className="font-semibold text-foreground">
+                {scorecast.title || "Football Predictions Scorecast"}
+              </span>
+            </>
+          }
+          disclaimer="Predictions are statistical estimates for informational purposes only. AI Scorecast does not accept wagers or guarantee match outcomes."
+        />
 
         <section className="py-12 bg-background border-b border-border">
           <div className="container mx-auto px-4">

@@ -1,0 +1,51 @@
+name: Sync Play Store data
+
+# Play Store reports installs in bands (50+, 100+, 1,000+), so the numbers on
+# the site only move when an app crosses one. This job refetches the listings
+# once a day and commits src/data/apps.json when something actually changed.
+# That commit triggers the normal Cloudflare Workers build, which redeploys the
+# site with the new numbers.
+
+on:
+  schedule:
+    # 06:00 UTC daily. GitHub runs scheduled jobs on the default branch.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-play-store
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Play Store metadata
+        run: npm run sync-apps
+
+      - name: Commit and push if the listings changed
+        run: |
+          if git diff --quiet -- src/data/apps.json; then
+            echo "No Play Store changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/apps.json
+          git commit -m "chore: sync Play Store data"
+          git push

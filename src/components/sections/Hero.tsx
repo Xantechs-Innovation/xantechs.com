@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CircuitBackground from "@/components/ui/CircuitBackground";
-import { allApps, sizedImg } from "@/lib/apps";
+import { allApps, sizedImg, totalInstalls } from "@/lib/apps";
 
 const Hero = () => {
   return (
@@ -19,7 +19,7 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="text-sm font-medium text-primary">
-              Product studio · 4 apps live on Google Play
+              Product studio · {allApps.length} apps live on Google Play
             </span>
           </div>
 
@@ -72,7 +72,8 @@ const Hero = () => {
               ))}
             </div>
             <p className="text-xs font-medium text-muted-foreground">
-              1,200+ installs across four live apps
+              {new Intl.NumberFormat("en-US").format(totalInstalls)}+ installs across{" "}
+              {allApps.length} live apps
             </p>
           </div>
         </div>

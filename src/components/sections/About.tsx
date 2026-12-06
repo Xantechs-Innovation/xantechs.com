@@ -67,7 +67,7 @@ const About = () => {
             <p className="text-muted-foreground text-lg leading-relaxed">
               XANTECHS INNOVATION is a product studio. We design, engineer and ship
               software end to end: the interface, the data layer, the deployment and the
-              store listing. The four apps below were built and published under our own
+              store listing. The {allApps.length} apps below were built and published under our own
               name — the same team and the same process we bring to a client project.
             </p>
 

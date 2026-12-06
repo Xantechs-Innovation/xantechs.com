@@ -1,13 +1,13 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AppContext from "@/components/sections/AppContext";
+import ProductHero from "@/components/sections/ProductHero";
 import { POS_SEO, useSEO } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ArrowRight,
   Download,
-  Star,
   ScanBarcode,
   Package,
   ShoppingCart,
@@ -123,66 +123,19 @@ const XantechsPOS = () => {
       <Header />
       <main>
         {/* Hero */}
-        <section className="relative min-h-[80vh] flex items-center gradient-hero overflow-hidden">
-          <div className="absolute inset-0 opacity-40">
-            <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-          </div>
-
-          <div className="container mx-auto px-4 pt-24 pb-16 relative z-10">
-            <div className="max-w-3xl mx-auto text-center space-y-8 animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium">
-                <Star className="w-4 h-4 fill-primary text-primary" />
-                Live on Google Play
-                {pos.installs && (
-                  <>
-                    <span className="text-muted-foreground/60">·</span>
-                    <span>{pos.installs} installs</span>
-                  </>
-                )}
-                {hasRating(pos) && (
-                  <>
-                    <span className="text-muted-foreground/60">·</span>
-                    <span className="font-mono">{pos.scoreText}★</span>
-                  </>
-                )}
-              </div>
-
-              <div className="flex justify-center">
-                <img
-                  src={APP_ICON}
-                  alt={`${pos.shortName} app icon`}
-                  width={88}
-                  height={88}
-                  className="w-22 h-22 rounded-3xl shadow-glow"
-                />
-              </div>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="text-gradient">{pos.shortName}</span>
-                <span className="text-foreground"> — offline point of sale</span>
-              </h1>
-
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                {decodeHtml(pos.summary) ||
-                  "The all-in-one offline point-of-sale and inventory manager built for speed, accuracy, and growth — from barcode scanning to AI-driven insights."}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="gradient-primary w-full sm:w-auto group">
-                    <Download className="mr-2 w-5 h-5" />
-                    Get it on Google Play
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </a>
-                <a href="#how-it-works">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto">See How It Works</Button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ProductHero
+          name={pos.shortName}
+          tagline="offline point of sale"
+          summary={
+            decodeHtml(pos.summary) ||
+            "The all-in-one offline point-of-sale and inventory manager built for speed, accuracy, and growth — from barcode scanning to AI-driven insights."
+          }
+          icon={APP_ICON}
+          iconAlt={`${pos.shortName} app icon`}
+          installs={pos.installs}
+          rating={hasRating(pos) ? pos.scoreText : null}
+          playUrl={PLAY_URL}
+        />
 
         {/* The Challenge & Solution */}
         <section className="py-20 bg-background border-b border-border">
