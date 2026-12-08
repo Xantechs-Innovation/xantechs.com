@@ -6,6 +6,7 @@ import { socials } from "@/data/profile";
 
 const studioLinks = [
   { label: "About", href: "#about" },
+  { label: "Services", href: "/saas-development" },
   { label: "What we build", href: "#build" },
   { label: "Process", href: "#process" },
   { label: "Craft", href: "#craft" },
@@ -18,7 +19,8 @@ const Footer = () => {
   const isHome = pathname === "/";
 
   /** Section anchors only exist on the homepage; elsewhere send people back to it. */
-  const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const sectionHref = (target: string) =>
+    target.startsWith("/") ? target : isHome ? target : `/${target}`;
 
   return (
     <footer
@@ -159,12 +161,21 @@ const Footer = () => {
             <ul className="space-y-3">
               {studioLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={sectionHref(link.href)}
-                    className="text-sm font-medium text-white/60 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      to={link.href}
+                      className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={sectionHref(link.href)}
+                      className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

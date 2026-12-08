@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
@@ -15,11 +15,45 @@ const Header = () => {
   const currentApp = byPage[location.pathname];
   const isAppPage = !!currentApp;
 
+  /** Pages that render their own #about / #apps / #process anchors. */
+  const hasLocalSections =
+    location.pathname === "/" ||
+    location.pathname === "/mobile-app-developer-for-small-business" ||
+    location.pathname === "/website-development" ||
+    location.pathname === "/desktop-app-development";
+
+  /** Anchors must be absolute when the current page does not define them. */
+  const resolveHref = (href: string) =>
+    href.startsWith("/") || hasLocalSections ? href : `/${href}`;
+
   const mainLinks = [
     { href: "#about", label: "About" },
     { href: "#apps", label: "Work" },
+    { href: "/saas-development", label: "Services" },
     { href: "#process", label: "Process" },
   ];
+
+  const serviceLinks = [
+    {
+      href: "/mobile-app-developer-for-small-business",
+      label: "Mobile app development",
+      note: "Android-first apps",
+    },
+    {
+      href: "/website-development",
+      label: "Website development",
+      note: "Sites, stores & portals",
+    },
+    {
+      href: "/desktop-app-development",
+      label: "Desktop app development",
+      note: "Windows software, offline",
+    },
+  ];
+
+  const isServicesActive =
+    location.pathname === "/saas-development" ||
+    serviceLinks.some((item) => item.href === location.pathname);
 
   const appLinks = [
     { href: "#how-it-works", label: "How It Works" },
@@ -90,18 +124,68 @@ const Header = () => {
             {/* Desktop Navigation Links */}
             <div className="hidden lg:flex items-center justify-center flex-1 gap-1 mx-8">
               {links.map((link) => {
-                const isActive = activeSection === link.href.replace("#", "");
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "text-sm font-medium px-4 py-2 rounded-full transition-all duration-300",
-                      isActive
-                        ? "bg-accent text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
-                    )}
-                  >
+                const isRoute = link.href.startsWith("/");
+                const isActive =
+                  link.href === "/saas-development"
+                    ? isServicesActive
+                    : isRoute
+                      ? location.pathname === link.href
+                      : activeSection === link.href.replace("#", "");
+                const href = resolveHref(link.href);
+                const linkClass = cn(
+                  "text-sm font-medium px-4 py-2 rounded-full transition-all duration-300",
+                  isActive
+                    ? "bg-accent text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                );
+
+                if (link.href === "/saas-development") {
+                  return (
+                    <div key={link.href} className="group relative">
+                      <Link
+                        to={href}
+                        className={cn(linkClass, "inline-flex items-center gap-1")}
+                        aria-haspopup="true"
+                      >
+                        {link.label}
+                        <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
+                      </Link>
+
+                      {/* Services menu — opens on hover or keyboard focus */}
+                      <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        <div className="overflow-hidden rounded-2xl border border-border/60 bg-background p-2 shadow-xl shadow-black/10">
+                          {serviceLinks.map((item) => (
+                            <Link
+                              key={item.href}
+                              to={item.href}
+                              className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-accent"
+                            >
+                              <span className="block text-sm font-medium text-foreground">
+                                {item.label}
+                              </span>
+                              <span className="block text-xs text-muted-foreground">
+                                {item.note}
+                              </span>
+                            </Link>
+                          ))}
+                          <Link
+                            to={href}
+                            className="mt-1 block rounded-xl border-t border-border/50 px-3 pb-2.5 pt-3 text-sm font-medium text-primary transition-colors hover:bg-accent"
+                          >
+                            SaaS development
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return isRoute ? (
+                  <Link key={link.href} to={href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a key={link.href} href={href} className={linkClass}>
                     {link.label}
                   </a>
                 );
@@ -153,22 +237,62 @@ const Header = () => {
           <div
             className={cn(
               "lg:hidden overflow-hidden transition-all duration-500 ease-in-out",
-              isOpen ? "max-h-[500px] opacity-100 pb-6" : "max-h-0 opacity-0"
+              isOpen ? "max-h-[640px] opacity-100 pb-6" : "max-h-0 opacity-0"
             )}
           >
             <div className="flex flex-col gap-1 pt-4 border-t border-border/50">
               {links.map((link) => {
-                const isActive = activeSection === link.href.replace("#", "");
-                return (
+                const isRoute = link.href.startsWith("/");
+                const isActive =
+                  link.href === "/saas-development"
+                    ? isServicesActive
+                    : isRoute
+                      ? location.pathname === link.href
+                      : activeSection === link.href.replace("#", "");
+                const href = resolveHref(link.href);
+                const linkClass = cn(
+                  "transition-all font-medium py-3 px-4 rounded-xl",
+                  isActive
+                    ? "bg-accent text-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                );
+
+                if (link.href === "/saas-development") {
+                  return (
+                    <div key={link.href}>
+                      <Link to={href} className={linkClass} onClick={() => setIsOpen(false)}>
+                        {link.label}
+                      </Link>
+                      <div className="ml-4 mt-1 flex flex-col gap-0.5 border-l border-border/60 pl-3">
+                        {serviceLinks.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+
+                return isRoute ? (
+                  <Link
+                    key={link.href}
+                    to={href}
+                    className={linkClass}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
                   <a
                     key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "transition-all font-medium py-3 px-4 rounded-xl",
-                      isActive
-                        ? "bg-accent text-foreground"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
-                    )}
+                    href={href}
+                    className={linkClass}
                     onClick={() => setIsOpen(false)}
                   >
                     {link.label}
