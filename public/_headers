@@ -27,9 +27,6 @@
 /saas-development
   Cache-Control: no-cache
 
-/services
-  Cache-Control: no-cache
-
 /website-development
   Cache-Control: no-cache
 

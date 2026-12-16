@@ -1,0 +1,4 @@
+# Cloudflare Workers static assets redirects (`_redirects`).
+# /services was the original services URL; it is now the SaaS development page.
+/services /saas-development 301
+/services/ /saas-development 301
