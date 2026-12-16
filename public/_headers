@@ -2,10 +2,41 @@
 # The HTML shell must never be cached: if a browser holds an old index.html it
 # will request hashed bundles that no longer exist, and the SPA fallback answers
 # those with HTML instead of JS, producing a blank page.
+#
+# Every route below also gets its own pre-rendered dist/<route>.html
+# (see scripts/prerender-meta.mjs), so each path is listed explicitly.
+
 /index.html
   Cache-Control: no-cache
 
 /
+  Cache-Control: no-cache
+
+/pos
+  Cache-Control: no-cache
+
+/qr-ocr
+  Cache-Control: no-cache
+
+/linkvault
+  Cache-Control: no-cache
+
+/ai-scorecast
+  Cache-Control: no-cache
+
+/saas-development
+  Cache-Control: no-cache
+
+/services
+  Cache-Control: no-cache
+
+/website-development
+  Cache-Control: no-cache
+
+/desktop-app-development
+  Cache-Control: no-cache
+
+/mobile-app-developer-for-small-business
   Cache-Control: no-cache
 
 # Vite emits content-hashed filenames, so these are safe to cache forever.
